@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#2E7D32"/>
+  <g transform="translate(512, 512)">
+    <circle cx="0" cy="0" r="400" fill="#4CAF50" stroke="#1B5E20" stroke-width="20"/>
+    <path d="M-200,-100 Q-150,-150 -100,-100 Q-50,-50 0,-100 Q50,-50 100,-100 Q150,-150 200,-100 L200,200 Q0,250 -200,200 Z" fill="#66BB6A"/>
+    <text x="0" y="50" font-family="Arial, sans-serif" font-size="200" font-weight="bold" text-anchor="middle" fill="white">🌱</text>
+  </g>
+</svg>
