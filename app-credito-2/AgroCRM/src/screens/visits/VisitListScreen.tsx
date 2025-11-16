@@ -6,7 +6,7 @@ import { useProducersOffline } from "../../hooks/useProducersOffline";
 
 export default function VisitListScreen({ navigation }: any) {
   const { visits, loading, error } = useVisitsOffline();
-  const { producers, error: producersError } = useProducersOffline();
+  const { producers } = useProducersOffline();
 
   const getProducerName = (producerId: string) => {
     try {
