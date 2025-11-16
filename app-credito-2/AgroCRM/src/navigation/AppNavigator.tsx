@@ -23,92 +23,7 @@ import ProfileScreen from "../screens/profile/ProfileScreen";
 import AuthTestPanel from "../components/AuthTestPanel";
 import { colors } from "../constants/colors";
 
-const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
-
-function TabNavigator() {
-  return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName: keyof typeof Ionicons.glyphMap = "home";
-
-          if (route.name === "Dashboard") {
-            iconName = focused ? "home" : "home-outline";
-          } else if (route.name === "Produtores") {
-            iconName = focused ? "people" : "people-outline";
-          } else if (route.name === "Visitas") {
-            iconName = focused ? "map" : "map-outline";
-          } else if (route.name === "Relatórios") {
-            iconName = focused ? "bar-chart" : "bar-chart-outline";
-          } else if (route.name === "Perfil") {
-            iconName = focused ? "person" : "person-outline";
-          } else if (route.name === "Testes") {
-            iconName = focused ? "bug" : "bug-outline";
-          }
-
-          return <Ionicons name={iconName} size={size} color={color} />;
-        },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: "gray",
-        tabBarStyle: {
-          backgroundColor: "white",
-          borderTopWidth: 1,
-          borderTopColor: colors.border,
-          paddingBottom: 5,
-          paddingTop: 5,
-          height: 60,
-        },
-        headerStyle: {
-          backgroundColor: colors.primary,
-        },
-        headerTintColor: "white",
-        headerTitleStyle: {
-          fontWeight: "bold",
-        },
-      })}
-    >
-      <Tab.Screen 
-        name="Dashboard" 
-        component={DashboardScreen}
-        options={{ title: "Início" }}
-      />
-      <Tab.Screen 
-        name="Produtores" 
-        component={ProducerStackNavigator}
-        options={{ 
-          headerShown: false,
-          title: "Produtores"
-        }}
-      />
-      <Tab.Screen 
-        name="Visitas" 
-        component={VisitStackNavigator}
-        options={{ 
-          headerShown: false,
-          title: "Visitas"
-        }}
-      />
-      <Tab.Screen 
-        name="Relatórios" 
-        component={ReportStackNavigator}
-        options={{ 
-          headerShown: false,
-          title: "Relatórios"
-        }}
-      />
-      <Tab.Screen 
-        name="Perfil" 
-        component={ProfileScreen}
-      />
-      <Tab.Screen 
-        name="Testes" 
-        component={AuthTestPanel}
-        options={{ title: "Testes Auth" }}
-      />
-    </Tab.Navigator>
-  );
-}
 
 function ProducerStackNavigator() {
   return (
@@ -236,12 +151,53 @@ export default function AppNavigator() {
     timestamp: new Date().toISOString()
   });
 
-  // MODO DE TESTE: Sempre mostrar TabNavigator para testar funcionalidades
+  // MODO DE TESTE: Sempre mostrar MainStackNavigator para testar funcionalidades
   console.log('🧪 MODO DE TESTE ATIVADO - Pulando autenticação');
   
   return (
     <NavigationContainer>
-      <TabNavigator />
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: colors.primary,
+          },
+          headerTintColor: "white",
+          headerTitleStyle: {
+            fontWeight: "bold",
+          },
+        }}
+      >
+        <Stack.Screen 
+          name="Dashboard" 
+          component={DashboardScreen}
+          options={{ title: "Início" }}
+        />
+        <Stack.Screen 
+          name="Produtores" 
+          component={ProducerStackNavigator}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen 
+          name="Visitas" 
+          component={VisitStackNavigator}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen 
+          name="Relatórios" 
+          component={ReportStackNavigator}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen 
+          name="Profile" 
+          component={ProfileScreen}
+          options={{ title: "Perfil" }}
+        />
+        <Stack.Screen 
+          name="Testes" 
+          component={AuthTestPanel}
+          options={{ title: "Testes Auth" }}
+        />
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }
