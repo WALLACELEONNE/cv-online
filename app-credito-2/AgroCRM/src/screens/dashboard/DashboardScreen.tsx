@@ -13,6 +13,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useProducersOffline } from "../../hooks/useProducersOffline";
 import { useVisitsOffline } from "../../hooks/useVisitsOffline";
 import { colors, spacing, typography, borderRadius, shadows } from "../../constants/colors";
+import HorizontalMenu from "../../components/HorizontalMenu";
 
 export default function DashboardScreen({ navigation }: any) {
   const navigationHook = useNavigation();
@@ -85,6 +86,9 @@ export default function DashboardScreen({ navigation }: any) {
         <Text style={styles.testModeText}>🧪 MODO DE TESTE ATIVADO</Text>
         <Text style={styles.testModeSubtext}>Autenticação desativada temporariamente</Text>
       </View>
+
+      {/* Novo Menu Horizontal */}
+      <HorizontalMenu />
 
       <View style={styles.header}>
         <Text style={styles.greeting}>Olá, {user?.name || "Consultor"}!</Text>
@@ -216,43 +220,6 @@ export default function DashboardScreen({ navigation }: any) {
         {recentProducers.length === 0 && (
           <Text style={styles.emptyText}>Nenhum produtor cadastrado</Text>
         )}
-      </View>
-
-      {/* Ações rápidas */}
-      <View style={styles.actionsSection}>
-        <Text style={styles.sectionTitle}>Ações Rápidas</Text>
-        <View style={styles.actionsContainer}>
-          <TouchableOpacity 
-            style={[
-              styles.actionButton,
-              isNavigating && styles.actionButtonDisabled
-            ]}
-            onPress={() => handleQuickAction('VisitForm', 'Nova Visita')}
-            disabled={isNavigating}
-          >
-            <Text style={[
-              styles.actionButtonText,
-              isNavigating && styles.actionButtonTextDisabled
-            ]}>
-              Nova Visita
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[
-              styles.actionButton,
-              isNavigating && styles.actionButtonDisabled
-            ]}
-            onPress={() => handleQuickAction('ProducerForm', 'Novo Produtor')}
-            disabled={isNavigating}
-          >
-            <Text style={[
-              styles.actionButtonText,
-              isNavigating && styles.actionButtonTextDisabled
-            ]}>
-              Novo Produtor
-            </Text>
-          </TouchableOpacity>
-        </View>
       </View>
     </ScrollView>
   );
@@ -489,9 +456,6 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     borderLeftWidth: 4,
     borderLeftColor: colors.primary,
-    // Animação suave para interações
-    transitionProperty: "all",
-    transitionDuration: "200ms",
   },
   enhancedVisitCardPressed: {
     transform: [{ scale: 0.98 }],
@@ -539,12 +503,6 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     marginLeft: spacing.sm,
   },
-  visitDate: {
-    fontSize: typography.caption,
-    color: colors.textSecondary,
-    fontWeight: "500",
-    marginBottom: spacing.xs,
-  },
   ratingBadge: {
     backgroundColor: colors.primary + "20",
     borderRadius: borderRadius.small,
@@ -567,11 +525,6 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     fontWeight: "600",
     marginBottom: spacing.xs,
-  },
-  producerName: {
-    fontSize: typography.body2,
-    color: colors.text,
-    fontWeight: "500",
   },
   notesSection: {
     backgroundColor: colors.background,
@@ -644,34 +597,5 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: "center",
     marginTop: spacing.xs,
-  },
-  actionsSection: {
-    marginHorizontal: spacing.lg,
-    marginVertical: spacing.md,
-    marginBottom: spacing.xl,
-  },
-  actionsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  actionButton: {
-    flex: 1,
-    backgroundColor: colors.primary,
-    borderRadius: borderRadius.medium,
-    padding: spacing.md,
-    marginHorizontal: spacing.xs,
-    alignItems: "center",
-  },
-  actionButtonText: {
-    color: "white",
-    fontSize: typography.body2,
-    fontWeight: "600",
-  },
-  actionButtonDisabled: {
-    backgroundColor: colors.textSecondary + '40',
-    elevation: 0,
-  },
-  actionButtonTextDisabled: {
-    color: colors.textSecondary + '80',
   },
 });
