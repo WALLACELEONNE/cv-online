@@ -88,12 +88,14 @@ export default function VisitDetailScreen({ route, navigation }: any) {
         <View style={styles.visitTypeHeader}>
           <Text style={styles.visitIcon}>{getVisitIcon(visit.type)}</Text>
           <Text style={styles.visitType}>{getVisitTypeLabel(visit.type)}</Text>
-          <View style={[styles.statusBadge, { backgroundColor: getStatusColor(visit.status) }]}>
-            <Text style={styles.statusText}>{getStatusLabel(visit.status)}</Text>
-          </View>
+          {visit.status && (
+            <View style={[styles.statusBadge, { backgroundColor: getStatusColor(visit.status) }]}>
+              <Text style={styles.statusText}>{getStatusLabel(visit.status)}</Text>
+            </View>
+          )}
         </View>
 
-        <Text style={styles.dateText}>{formatDate(visit.date)}</Text>
+        <Text style={styles.dateText}>{formatDate(new Date(visit.date).getTime())}</Text>
 
         {visit.rating > 0 && (
           <View style={styles.ratingContainer}>

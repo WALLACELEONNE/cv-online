@@ -28,6 +28,10 @@ interface Property {
     latitude?: number;
     longitude?: number;
   };
+  type?: string;
+  totalArea?: number;
+  cultivatedArea?: number;
+  cultures?: string[];
 }
 
 // Dados mockados de produtores para teste offline

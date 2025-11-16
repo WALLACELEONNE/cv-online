@@ -64,13 +64,12 @@ export default function VisitFormScreen() {
   });
 
   // Buscar produtores e propriedades
-  const { producers, loading: producersLoading, error: producersError } = useProducersOffline();
+  const { producers, isLoading: producersLoading } = useProducersOffline();
 
   useEffect(() => {
     console.log('📋 Produtores carregados:', producers?.length || 0);
     console.log('📋 Loading produtores:', producersLoading);
-    console.log('📋 Erro produtores:', producersError);
-  }, [producers, producersLoading, producersError]);
+  }, [producers, producersLoading]);
 
   useEffect(() => {
     // Obter localização atual ao abrir a tela
@@ -190,9 +189,9 @@ export default function VisitFormScreen() {
         )}
 
         {/* Erro de produtores */}
-        {producersError && (
+        {producersLoading && (
           <View style={styles.errorContainer}>
-            <Text style={styles.errorText}>Erro ao carregar produtores: {producersError}</Text>
+            <Text style={styles.errorText}>Carregando produtores...</Text>
           </View>
         )}
 
@@ -851,11 +850,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 4,
     minHeight: 56, // Altura mínima para fácil toque
-    transitionProperty: "all",
-    transitionDuration: "200ms",
-    transitionTimingFunction: "ease-in-out",
-    // Responsividade
-    paddingHorizontal: spacing.lg, // Mais padding em telas maiores
   },
   customSelectorActive: {
     borderColor: colors.primary,
@@ -890,13 +884,11 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
   },
   selectorText: {
-    fontSize: typography.body1,
+    fontSize: Math.min(typography.body1, 16), // Tamanho máximo para evitar overflow
     flex: 1,
     lineHeight: 24, // Melhor legibilidade
     fontWeight: "500",
     minWidth: 0, // Previne overflow em telas pequenas
-    // Responsividade
-    fontSize: Math.min(typography.body1, 16), // Tamanho máximo para evitar overflow
   },
   selectorTextSelected: {
     color: colors.text,

@@ -70,7 +70,7 @@ export function useLocation(): UseLocationReturn {
       setLocation({
         latitude: currentLocation.coords.latitude,
         longitude: currentLocation.coords.longitude,
-        accuracy: currentLocation.coords.accuracy,
+        accuracy: currentLocation.coords.accuracy || 0,
         address: address.trim() || undefined,
       });
     } catch (err) {

@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   reportTitle: {
-    fontSize: typography.h4,
+    fontSize: typography.h3,
     fontWeight: "600",
     color: colors.text,
     marginBottom: spacing.xs,

@@ -9,7 +9,7 @@ export default function ReportScreen({ navigation }: any) {
   const { producers } = useProducersOffline();
 
   // Ordenar visitas por data (mais recente primeiro)
-  const sortedVisits = [...visits].sort((a, b) => b.date - a.date);
+  const sortedVisits = [...visits].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const getProducerName = (producerId: string) => {
     const producer = producers.find(p => p._id === producerId);

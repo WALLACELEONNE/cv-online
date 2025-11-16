@@ -17,7 +17,7 @@ export default function ProducerListScreen() {
   const navigation = useNavigation();
   const [search, setSearch] = useState("");
   
-  const { producers, loading } = useProducersOffline();
+  const { producers, isLoading } = useProducersOffline();
   
   // Filter producers based on search
   const filteredProducers = producers.filter(producer => 
@@ -28,7 +28,7 @@ export default function ProducerListScreen() {
   const renderProducer = ({ item }: { item: any }) => (
     <TouchableOpacity
       style={styles.producerCard}
-      onPress={() => navigation.navigate("ProducerDetail", { producerId: item._id })}
+      onPress={() => (navigation.navigate as any)("ProducerDetail", { producerId: item._id })}
     >
       <View style={styles.producerInfo}>
         <Text style={styles.producerName}>{item.name}</Text>
@@ -56,7 +56,7 @@ export default function ProducerListScreen() {
     </View>
   );
 
-  if (loading) {
+  if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color={colors.primary} />
@@ -96,7 +96,7 @@ export default function ProducerListScreen() {
       {/* Botão flutuante para adicionar */}
       <TouchableOpacity
         style={styles.fab}
-        onPress={() => navigation.navigate("ProducerForm")}
+        onPress={() => navigation.navigate("ProducerForm" as never)}
       >
         <Ionicons name="add" size={24} color="white" />
       </TouchableOpacity>

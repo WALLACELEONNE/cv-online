@@ -74,7 +74,7 @@ export function useCamera(): UseCameraReturn {
       let fileSize = 0;
       try {
         const fileInfo = await MediaLibrary.getAssetInfoAsync(processedImage.uri);
-        fileSize = fileInfo?.fileSize || 0;
+        fileSize = (fileInfo as any)?.fileSize || 0;
       } catch (fileError) {
         console.warn('Não foi possível obter informações do arquivo:', fileError);
         // Usar um valor padrão ou calcular aproximadamente

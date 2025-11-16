@@ -2,10 +2,10 @@ import 'expo-dev-client';
 
 // Configurações de desenvolvimento para Expo Go
 // Desabilitar warnings em desenvolvimento
-console.disableYellowBox = true;
+(console as any).disableYellowBox = true;
 
 // Configuração de debug
-global.DEBUG = true;
+(global as any).DEBUG = true;
 
 // Logs de performance
 const originalConsole = console.log;
@@ -44,19 +44,19 @@ export const CONFIG = {
 
 // Helpers de debug
 export const debug = {
-  log: (...args) => {
+  log: (...args: any[]) => {
     if (CONFIG.ENABLE_LOGGING) {
       console.log('[AGROCRM]', ...args);
     }
   },
   
-  error: (...args) => {
+  error: (...args: any[]) => {
     if (CONFIG.ENABLE_LOGGING) {
       console.error('[AGROCRM ERROR]', ...args);
     }
   },
   
-  warn: (...args) => {
+  warn: (...args: any[]) => {
     if (CONFIG.ENABLE_LOGGING) {
       console.warn('[AGROCRM WARN]', ...args);
     }

@@ -13,6 +13,12 @@ export interface Visit {
   photos: string[];
   createdAt: string;
   updatedAt: string;
+  status?: string;
+  results?: string;
+  nextSteps?: string;
+  duration?: string;
+  attendees?: string;
+  location?: string;
 }
 
 export interface CreateVisitData {

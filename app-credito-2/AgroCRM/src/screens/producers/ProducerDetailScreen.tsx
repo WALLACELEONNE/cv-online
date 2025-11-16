@@ -302,7 +302,7 @@ export default function ProducerDetailScreen() {
           {visits.length > 3 && (
             <TouchableOpacity
               style={styles.viewAllButton}
-              onPress={() => navigation.navigate("VisitList", { producerId })}
+              onPress={() => (navigation.navigate as any)("VisitList", { producerId })}
             >
               <Text style={styles.viewAllButtonText}>Ver Todas as Visitas</Text>
             </TouchableOpacity>
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   propertyName: {
-    fontSize: typography.h4,
+    fontSize: typography.h3,
     fontWeight: "600",
     color: colors.text,
   },
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   creditValue: {
-    fontSize: typography.h4,
+    fontSize: typography.h3,
     fontWeight: "600",
     color: colors.text,
   },
@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   factorsTitle: {
-    fontSize: typography.h4,
+    fontSize: typography.h3,
     fontWeight: "600",
     color: colors.text,
     marginBottom: spacing.sm,
@@ -488,7 +488,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   historyTitle: {
-    fontSize: typography.h4,
+    fontSize: typography.h3,
     fontWeight: "600",
     color: colors.text,
     marginBottom: spacing.sm,
