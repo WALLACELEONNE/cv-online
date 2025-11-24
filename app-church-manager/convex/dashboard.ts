@@ -4,6 +4,11 @@ import { getUserOrganizationId } from "./auth";
 export const getStats = query({
     args: {},
     handler: async (ctx) => {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) {
+            return null;
+        }
+
         const organizationId = await getUserOrganizationId(ctx);
 
         if (!organizationId) return null;

@@ -5,7 +5,7 @@ import { useAuth, useSignIn } from '@clerk/clerk-expo';
 import { router } from 'expo-router';
 import { Calendar, Church, Heart, Users } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 export default function WelcomeScreen() {
     const { signIn, setActive, isLoaded } = useSignIn();
@@ -103,15 +103,14 @@ export default function WelcomeScreen() {
 
             if (completeSignIn.status === 'complete') {
                 await setActive({ session: completeSignIn.createdSessionId });
-                // Forçar redirecionamento caso o AuthContext demore
-                router.replace('/onboarding');
+                // O AuthContext cuidará do redirecionamento
             }
         } catch (err: any) {
             console.error('Erro ao verificar código:', err);
 
             // Se der erro dizendo que já está logado, é porque a primeira tentativa funcionou!
             if (err.errors?.[0]?.code === 'session_exists' || err.message?.includes('already signed in')) {
-                router.replace('/onboarding');
+                // O AuthContext cuidará do redirecionamento
                 return;
             }
 
@@ -251,6 +250,13 @@ export default function WelcomeScreen() {
                         <Text className="text-muted text-sm"> para sua igreja</Text>
                     </View>
                 </View>
+
+                <TouchableOpacity
+                    onPress={() => router.push('/public/register')}
+                    className="mt-4 items-center py-2"
+                >
+                    <Text className="text-primary font-bold">Novo na igreja? Cadastre-se aqui</Text>
+                </TouchableOpacity>
             </ScrollView>
 
             {/* Footer */}

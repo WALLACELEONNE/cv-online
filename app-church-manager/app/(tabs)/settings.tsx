@@ -58,7 +58,16 @@ export default function SettingsScreen() {
                     <View className="bg-surface p-4 rounded-xl border border-border">
                         <Text className="text-white font-bold mb-2">Conta</Text>
                         <Button
-                            onPress={() => signOut()}
+                            onPress={async () => {
+                                try {
+                                    // Primeiro redireciona para a tela de login
+                                    router.replace('/');
+                                    // Depois faz o signOut (isso evita que o AuthContext tente redirecionar)
+                                    await signOut();
+                                } catch (error) {
+                                    console.error('Erro ao fazer logout:', error);
+                                }
+                            }}
                             variant="outline"
                             className="mt-2"
                         >

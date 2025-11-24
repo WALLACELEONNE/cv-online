@@ -3,7 +3,7 @@ import { Screen } from '@/components/ui/Screen';
 import { api } from '@/convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { router } from 'expo-router';
-import { ArrowLeft, Calendar, CheckCircle, Users } from 'lucide-react-native';
+import { Calendar, CheckCircle, Users } from 'lucide-react-native';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 export default function VisitorStatsScreen() {
@@ -12,10 +12,7 @@ export default function VisitorStatsScreen() {
     return (
         <Screen safeArea>
             {/* Header */}
-            <View className="px-6 py-4 flex-row items-center space-x-4 border-b border-border">
-                <TouchableOpacity onPress={() => router.back()}>
-                    <ArrowLeft color="white" size={24} />
-                </TouchableOpacity>
+            <View className="px-6 py-4 flex-row items-center justify-between border-b border-border">
                 <Text className="text-white text-xl font-bold">Estatísticas de Visitantes</Text>
             </View>
 

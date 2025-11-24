@@ -5,6 +5,11 @@ import { getAuthenticatedUser, getUserOrganizationId } from "./auth";
 export const get = query({
     args: {},
     handler: async (ctx) => {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) {
+            return [];
+        }
+
         const organizationId = await getUserOrganizationId(ctx);
 
         return await ctx.db
@@ -127,6 +132,11 @@ export const update = mutation({
 export const getLeaders = query({
     args: {},
     handler: async (ctx) => {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) {
+            return [];
+        }
+
         const organizationId = await getUserOrganizationId(ctx);
 
         const allPeople = await ctx.db
@@ -142,6 +152,11 @@ export const getLeaders = query({
 export const getVisitorStats = query({
     args: {},
     handler: async (ctx) => {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) {
+            return null;
+        }
+
         const organizationId = await getUserOrganizationId(ctx);
 
         const visitors = await ctx.db

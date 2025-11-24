@@ -63,6 +63,7 @@ export default defineSchema({
 
         birthDate: v.optional(v.number()),
         phone: v.optional(v.string()),
+        photoStorageId: v.optional(v.id("_storage")), // Referência para foto no Convex Storage
 
         // Campos adicionais para visitantes/membros
         neighborhood: v.optional(v.string()),
@@ -113,13 +114,7 @@ export default defineSchema({
             v.literal("cancelled"),  // Cancelado
             v.literal("used")        // Já utilizado (check-in feito)
         ),
-        paymentMethod: v.optional(v.union(
-            v.literal("free"),       // Evento gratuito
-            v.literal("pix"),
-            v.literal("card"),
-            v.literal("cash"),
-            v.literal("other")
-        )),
+        paymentMethod: v.optional(v.string()), // pix, credit_card, cash
         amount: v.optional(v.number()), // Valor pago
 
         // Controle
@@ -148,4 +143,55 @@ export default defineSchema({
         .index("by_date", ["dateTime"])
         .index("by_responsible", ["responsibleId"])
         .index("by_organization", ["organizationId"]),
+
+    // --- MÓDULO DE GRUPOS/CÉLULAS ---
+
+    // Tipos de Grupos (ex: Célula, Ministério, Departamento)
+    group_types: defineTable({
+        organizationId: v.string(),
+        name: v.string(), // "Célula", "Ministério de Louvor", etc.
+        description: v.optional(v.string()),
+    }).index("by_organization", ["organizationId"]),
+
+    // Grupos
+    groups: defineTable({
+        organizationId: v.string(),
+        typeId: v.id("group_types"),
+        name: v.string(), // "Célula Jovem", "Equipe de Som"
+        description: v.optional(v.string()),
+        leaderId: v.optional(v.id("people")), // Líder principal
+        meetingDay: v.optional(v.string()), // "Segunda", "Terça"
+        meetingTime: v.optional(v.string()), // "19:30"
+        location: v.optional(v.string()),
+    })
+        .index("by_organization", ["organizationId"])
+        .index("by_type", ["typeId"]),
+
+    // Membros do Grupo
+    group_members: defineTable({
+        groupId: v.id("groups"),
+        personId: v.id("people"),
+        role: v.union(v.literal("member"), v.literal("leader"), v.literal("co_leader")),
+        joinedAt: v.number(),
+    })
+        .index("by_group", ["groupId"])
+        .index("by_person", ["personId"])
+        .index("by_group_and_person", ["groupId", "personId"]),
+
+    // Solicitações de Auto-Cadastro (Aguardando Aprovação)
+    pending_members: defineTable({
+        organizationId: v.id("organizations"), // ID da organização (_id do Convex)
+        fullName: v.string(),
+        email: v.optional(v.string()),
+        phone: v.optional(v.string()),
+        birthDate: v.optional(v.string()),
+        address: v.optional(v.string()),
+        gender: v.optional(v.string()),
+        maritalStatus: v.optional(v.string()),
+        photoStorageId: v.optional(v.id("_storage")), // Foto do auto-cadastro
+
+        status: v.union(v.literal("pending"), v.literal("approved"), v.literal("rejected")),
+        requestDate: v.number(),
+    }).index("by_organization", ["organizationId"])
+        .index("by_status", ["status"]),
 });

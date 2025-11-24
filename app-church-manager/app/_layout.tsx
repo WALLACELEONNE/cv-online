@@ -125,13 +125,14 @@ function RootLayoutNav() {
         screenOptions={{
           headerShown: false, // Esconde header padrão em todas as telas
           gestureEnabled: true, // Habilita gestos (swipe back)
-          animation: 'default', // Animação padrão
+          animation: 'fade', // Animação suave (fade) para transições
           fullScreenGestureEnabled: true,
         }}
       >
         <Stack.Screen name="index" />
         <Stack.Screen name="onboarding" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="public" />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
         {/* Outras telas são carregadas automaticamente com as opções padrão */}
       </Stack>

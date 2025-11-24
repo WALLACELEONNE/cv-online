@@ -92,7 +92,7 @@ export default function Dashboard() {
             <TouchableOpacity
               className="flex-1"
               activeOpacity={0.7}
-              onPress={() => router.push('/visitors-stats')}
+              onPress={() => router.push('/(tabs)/visitors')}
             >
               <Card className="bg-surface border-border items-center justify-center py-6 rounded-2xl shadow-sm">
                 <View className="w-10 h-10 bg-purple-500/10 rounded-full items-center justify-center mb-2">

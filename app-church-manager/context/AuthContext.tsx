@@ -38,9 +38,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         const inTabsGroup = segments[0] === '(tabs)';
         const onOnboarding = segments[0] === 'onboarding';
+        const onPublic = segments[0] === 'public';
 
         // Se não está autenticado no Clerk e tenta acessar área protegida
-        if (!isSignedIn && (inTabsGroup || onOnboarding)) {
+        // Mas permite acesso a rotas públicas
+        if (!isSignedIn && (inTabsGroup || onOnboarding) && !onPublic) {
             router.replace('/');
             return;
         }
@@ -74,8 +76,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 return;
             }
 
-            // Se tem usuário e está na tela de login -> Dashboard
-            if (convexUser && !segments[0]) {
+            // Se tem usuário no Convex e está na tela de login -> Dashboard
+            // Mas SOMENTE se ainda estiver autenticado no Clerk
+            if (convexUser && !segments[0] && isSignedIn) {
                 router.replace('/(tabs)');
                 return;
             }

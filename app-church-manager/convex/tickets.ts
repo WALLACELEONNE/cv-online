@@ -158,12 +158,12 @@ export const checkIn = mutation({
             throw new Error("Ticket não encontrado");
         }
 
-        if (ticket.status !== "confirmed") {
-            throw new Error("Ticket não está confirmado");
-        }
-
         if (ticket.status === "used") {
             throw new Error("Ticket já foi utilizado");
+        }
+
+        if (ticket.status !== "confirmed") {
+            throw new Error("Ticket não está confirmado");
         }
 
         await ctx.db.patch(ticket._id, {

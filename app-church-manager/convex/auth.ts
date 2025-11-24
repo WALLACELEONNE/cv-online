@@ -76,3 +76,19 @@ export async function getUserOrganizationId(ctx: QueryCtx | MutationCtx) {
     const user = await getAuthenticatedUser(ctx);
     return user.organizationId;
 }
+
+/**
+ * Versão segura que retorna null se não autenticado
+ * Útil para queries que devem funcionar durante logout
+ */
+export async function getUserOrganizationIdOrNull(ctx: QueryCtx | MutationCtx) {
+    try {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) return null;
+
+        const user = await getAuthenticatedUser(ctx);
+        return user.organizationId;
+    } catch {
+        return null;
+    }
+}

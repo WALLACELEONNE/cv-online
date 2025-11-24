@@ -5,6 +5,11 @@ import { getAuthenticatedUser, getUserOrganizationId } from "./auth";
 export const get = query({
     args: {},
     handler: async (ctx) => {
+        const identity = await ctx.auth.getUserIdentity();
+        if (!identity) {
+            return [];
+        }
+
         const organizationId = await getUserOrganizationId(ctx);
 
         const events = await ctx.db

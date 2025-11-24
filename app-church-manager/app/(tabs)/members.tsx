@@ -9,6 +9,7 @@ import { FlatList, RefreshControl, Text, TextInput, TouchableOpacity, View } fro
 export default function MembersScreen() {
     const params = useLocalSearchParams<{ filter?: string }>();
     const people = useQuery(api.people.get) || [];
+    const pendingRequests = useQuery(api.registration.listPending) || [];
     const [refreshing, setRefreshing] = useState(false);
     const [search, setSearch] = useState('');
     const [activeFilter, setActiveFilter] = useState<'all' | 'membro' | 'visitante'>('all');
@@ -34,10 +35,25 @@ export default function MembersScreen() {
         return matchesSearch && matchesType;
     });
 
+    const pendingCount = pendingRequests.length;
+
     return (
         <Screen safeArea>
             <View className="px-6 pt-4">
-                <Text className="text-white text-2xl font-bold mb-6">Pessoas</Text>
+                <View className="flex-row justify-between items-center mb-6">
+                    <Text className="text-white text-2xl font-bold">Pessoas</Text>
+                    <TouchableOpacity
+                        onPress={() => router.push('/members/approvals')}
+                        className="bg-surface border border-border px-3 py-2 rounded-lg relative"
+                    >
+                        <Text className="text-white text-xs font-bold">Aprovações</Text>
+                        {pendingCount > 0 && (
+                            <View className="absolute -top-2 -right-2 bg-red-500 rounded-full w-6 h-6 items-center justify-center">
+                                <Text className="text-white text-xs font-bold">{pendingCount}</Text>
+                            </View>
+                        )}
+                    </TouchableOpacity>
+                </View>
 
                 {/* Search Bar */}
                 <View className="flex-row items-center bg-surface rounded-xl px-4 py-3 mb-4 border border-border">
