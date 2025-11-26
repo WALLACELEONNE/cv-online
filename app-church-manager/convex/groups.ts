@@ -118,8 +118,16 @@ export const list = query({
 export const getById = query({
     args: { id: v.id("groups") },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
+        const organizationId = await getUserOrganizationId(ctx);
+
         const group = await ctx.db.get(args.id);
         if (!group) return null;
+
+        // 🔒 SEGURANÇA: Validar que o grupo pertence à organização do usuário
+        if (group.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não tem permissão para visualizar grupos de outra organização.");
+        }
 
         const type = await ctx.db.get(group.typeId);
         const leader = group.leaderId ? await ctx.db.get(group.leaderId) : null;
@@ -141,6 +149,27 @@ export const addMember = mutation({
         role: v.union(v.literal("member"), v.literal("leader"), v.literal("co_leader")),
     },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
+        const organizationId = await getUserOrganizationId(ctx);
+
+        // 🔒 SEGURANÇA: Validar que o grupo pertence à organização do usuário
+        const group = await ctx.db.get(args.groupId);
+        if (!group) {
+            throw new Error("Grupo não encontrado.");
+        }
+        if (group.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não pode modificar grupos de outra organização.");
+        }
+
+        // 🔒 SEGURANÇA: Validar que a pessoa pertence à mesma organização
+        const person = await ctx.db.get(args.personId);
+        if (!person) {
+            throw new Error("Pessoa não encontrada.");
+        }
+        if (person.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não pode adicionar pessoas de outra organização ao grupo.");
+        }
+
         // Verificar se já existe
         const existing = await ctx.db
             .query("group_members")
@@ -166,6 +195,18 @@ export const removeMember = mutation({
         personId: v.id("people"),
     },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
+        const organizationId = await getUserOrganizationId(ctx);
+
+        // 🔒 SEGURANÇA: Validar que o grupo pertence à organização do usuário
+        const group = await ctx.db.get(args.groupId);
+        if (!group) {
+            throw new Error("Grupo não encontrado.");
+        }
+        if (group.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não pode modificar grupos de outra organização.");
+        }
+
         const membership = await ctx.db
             .query("group_members")
             .withIndex("by_group_and_person", (q) => q.eq("groupId", args.groupId).eq("personId", args.personId))
@@ -180,6 +221,18 @@ export const removeMember = mutation({
 export const getMembers = query({
     args: { groupId: v.id("groups") },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
+        const organizationId = await getUserOrganizationId(ctx);
+
+        // 🔒 SEGURANÇA: Validar que o grupo pertence à organização do usuário
+        const group = await ctx.db.get(args.groupId);
+        if (!group) {
+            throw new Error("Grupo não encontrado.");
+        }
+        if (group.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não tem permissão para visualizar membros de grupos de outra organização.");
+        }
+
         const memberships = await ctx.db
             .query("group_members")
             .withIndex("by_group", (q) => q.eq("groupId", args.groupId))
@@ -229,6 +282,18 @@ export const updateMemberRole = mutation({
         role: v.union(v.literal("member"), v.literal("leader"), v.literal("co_leader")),
     },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
+        const organizationId = await getUserOrganizationId(ctx);
+
+        // 🔒 SEGURANÇA: Validar que o grupo pertence à organização do usuário
+        const group = await ctx.db.get(args.groupId);
+        if (!group) {
+            throw new Error("Grupo não encontrado.");
+        }
+        if (group.organizationId !== organizationId) {
+            throw new Error("Acesso negado. Você não pode modificar grupos de outra organização.");
+        }
+
         const membership = await ctx.db
             .query("group_members")
             .withIndex("by_group_and_person", (q) => q.eq("groupId", args.groupId).eq("personId", args.personId))

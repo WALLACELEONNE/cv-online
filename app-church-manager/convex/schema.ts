@@ -148,14 +148,14 @@ export default defineSchema({
 
     // Tipos de Grupos (ex: Célula, Ministério, Departamento)
     group_types: defineTable({
-        organizationId: v.string(),
+        organizationId: v.id("organizations"), // 🔒 CORREÇÃO: Tipo correto para referência
         name: v.string(), // "Célula", "Ministério de Louvor", etc.
         description: v.optional(v.string()),
     }).index("by_organization", ["organizationId"]),
 
     // Grupos
     groups: defineTable({
-        organizationId: v.string(),
+        organizationId: v.id("organizations"), // 🔒 CORREÇÃO: Tipo correto para referência
         typeId: v.id("group_types"),
         name: v.string(), // "Célula Jovem", "Equipe de Som"
         description: v.optional(v.string()),
@@ -194,4 +194,29 @@ export default defineSchema({
         requestDate: v.number(),
     }).index("by_organization", ["organizationId"])
         .index("by_status", ["status"]),
+
+    // Transações Financeiras
+    transactions: defineTable({
+        organizationId: v.id("organizations"),
+        type: v.union(v.literal("income"), v.literal("expense")),
+        amount: v.number(),
+        description: v.string(),
+        category: v.string(),
+        date: v.string(), // ISO date string YYYY-MM-DD (Data do documento)
+
+        // Campos adicionais do OCR
+        merchant: v.optional(v.string()), // Nome do beneficiário/pagador
+        merchantCnpj: v.optional(v.string()), // CPF/CNPJ
+        documentNumber: v.optional(v.string()), // Número do documento
+        dueDate: v.optional(v.string()), // Data de vencimento
+        processingDate: v.optional(v.string()), // Data de processamento
+
+        paymentMethod: v.optional(v.string()),
+        status: v.union(v.literal("pending"), v.literal("completed"), v.literal("cancelled")),
+        attachmentId: v.optional(v.id("_storage")),
+        createdBy: v.optional(v.id("users")),
+    })
+        .index("by_organization", ["organizationId"])
+        .index("by_org_date", ["organizationId", "date"])
+        .index("by_org_type", ["organizationId", "type"]),
 });

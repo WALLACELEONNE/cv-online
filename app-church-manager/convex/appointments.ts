@@ -61,7 +61,28 @@ export const create = mutation({
         personId: v.optional(v.id("people")),
     },
     handler: async (ctx, args) => {
+        // 🔒 SEGURANÇA: Obter organização do usuário autenticado
         const organizationId = await getUserOrganizationId(ctx);
+
+        // 🔒 SEGURANÇA: Validar que o responsável pertence à organização
+        const responsible = await ctx.db.get(args.responsibleId);
+        if (!responsible) {
+            throw new Error("Responsável não encontrado.");
+        }
+        if (responsible.organizationId !== organizationId) {
+            throw new Error("Acesso negado. O responsável não pertence à sua organização.");
+        }
+
+        // 🔒 SEGURANÇA: Validar que a pessoa (se fornecida) pertence à organização
+        if (args.personId) {
+            const person = await ctx.db.get(args.personId);
+            if (!person) {
+                throw new Error("Pessoa não encontrada.");
+            }
+            if (person.organizationId !== organizationId) {
+                throw new Error("Acesso negado. A pessoa não pertence à sua organização.");
+            }
+        }
 
         const appointmentId = await ctx.db.insert("appointments", {
             ...args,
@@ -82,5 +103,7 @@ export const create = mutation({
             });
         }
         */
+
+        return appointmentId;
     },
 });
