@@ -1,0 +1,73 @@
+.section {
+    padding: var(--section-spacing) 0;
+    background-color: var(--bg-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--bg-tertiary);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    transition: all var(--transition-medium);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.folderIcon {
+    color: var(--accent-primary);
+}
+
+.links {
+    display: flex;
+    gap: 1rem;
+    color: var(--text-secondary);
+}
+
+.links a:hover {
+    color: var(--accent-primary);
+}
+
+.projectTitle {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.description {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    flex-grow: 1;
+}
+
+.techStack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: auto;
+}
+
+.tech {
+    font-size: 0.8rem;
+    font-family: 'Code', monospace;
+    color: var(--text-tertiary);
+}

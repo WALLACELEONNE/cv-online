@@ -1,0 +1,122 @@
+.footer {
+    padding: 6rem 0 2rem;
+    background-color: var(--bg-tertiary);
+    border-top: 1px solid var(--card-border);
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.cta {
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btnCta {
+    display: inline-block;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all var(--transition-medium);
+}
+
+.btnCta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+    background: white;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-primary);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    transition: transform var(--transition-fast);
+}
+
+.infoItem:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-primary);
+}
+
+.icon {
+    color: var(--accent-primary);
+    width: 24px;
+    height: 24px;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.socials {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.socialLink {
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.socialLink:hover {
+    color: var(--accent-secondary);
+}
+
+.copyright {
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--card-border);
+}
+
+@media (min-width: 768px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}

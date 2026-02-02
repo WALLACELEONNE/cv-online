@@ -1,0 +1,162 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+    /* Header height */
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+
+.greeting {
+    font-size: 1.2rem;
+    color: var(--accent-primary);
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: slideUp 0.5s ease forwards;
+}
+
+.name {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    opacity: 0;
+    animation: slideUp 0.5s ease 0.1s forwards;
+}
+
+.role {
+    font-size: 2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideUp 0.5s ease 0.2s forwards;
+}
+
+.summary {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 500px;
+    opacity: 0;
+    animation: slideUp 0.5s ease 0.3s forwards;
+}
+
+.actions {
+    display: flex;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: slideUp 0.5s ease 0.4s forwards;
+}
+
+.btnPrimary,
+.btnSecondary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all var(--transition-medium);
+}
+
+.btnPrimary {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    background: white;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btnSecondary {
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    background: transparent;
+}
+
+.btnSecondary:hover {
+    border-color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.visual {
+    flex: 1;
+    position: relative;
+    display: none;
+    height: 400px;
+}
+
+/* Abstract Background Circles */
+.circle,
+.circle2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+}
+
+.circle {
+    top: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: var(--accent-primary);
+    opacity: 0.2;
+    animation: float 10s infinite alternate;
+}
+
+.circle2 {
+    bottom: 0;
+    right: 10%;
+    width: 300px;
+    height: 300px;
+    background: var(--accent-secondary);
+    opacity: 0.15;
+    animation: float 8s infinite alternate-reverse;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 30px);
+    }
+}
+
+@media (min-width: 992px) {
+    .visual {
+        display: block;
+    }
+}
